@@ -1,0 +1,461 @@
+/* Reset básico */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f5f5f5;
+  color: #1a1a1a;
+  padding: 20px;
+}
+
+.container {
+  max-width: 800px;
+  margin: auto;
+  background: #ffffff;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 0 12px rgba(0, 0, 0, 0.08);
+  border-top: 8px solid #ff6b00; /* Laranja Itaú */
+}
+
+h1 {
+  text-align: center;
+  color: #003366; /* Azul escuro Itaú */
+  margin-bottom: 30px;
+}
+
+.input-section {
+  margin-bottom: 25px;
+  text-align: center;
+}
+
+.input-section label {
+  font-weight: bold;
+  margin-right: 10px;
+}
+
+.input-section input {
+  padding: 10px;
+  width: 60%;
+  font-size: 16px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+.timers {
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.timer-box {
+  flex: 1 1 300px;
+  background: #f0f4f8;
+  padding: 20px;
+  border-radius: 10px;
+  text-align: center;
+  border-left: 5px solid #ff6b00;
+}
+
+.tempo {
+  font-size: 48px;
+  margin: 20px 0;
+  font-weight: bold;
+  color: #003366;
+}
+
+button {
+  padding: 10px 20px;
+  margin: 5px;
+  font-size: 15px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+#iniciarTemporizador,
+#iniciarCronometro {
+  background-color: #003366;
+  color: white;
+}
+
+#iniciarTemporizador:hover,
+#iniciarCronometro:hover {
+  background-color: #002244;
+}
+
+#concluirAtendimento,
+#pararCronometro {
+  background-color: #28a745;
+  color: white;
+}
+
+#concluirAtendimento:hover,
+#pararCronometro:hover {
+  background-color: #218838;
+}
+
+/* Pop-ups Gerais */
+.popup {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.popup.hidden {
+  display: none;
+}
+
+.popup-content {
+  background: white;
+  padding: 30px;
+  border-radius: 10px;
+  width: 400px;
+  text-align: center;
+  border-top: 6px solid #ff6b00;
+}
+
+.popup-content h3 {
+  color: #003366;
+  margin-bottom: 10px;
+}
+
+.popup-content p {
+  font-size: 15px;
+  color: #333;
+  margin-bottom: 15px;
+}
+
+.popup-content textarea {
+  width: 100%;
+  padding: 10px;
+  margin-top: 10px;
+  font-size: 14px;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+}
+
+.popup-buttons {
+  margin-top: 20px;
+}
+
+.popup-buttons button {
+  margin: 5px;
+  padding: 10px 15px;
+}
+
+#ignorarBtn {
+  background-color: #dc3545;
+  color: white;
+}
+
+#justificarDepoisBtn {
+  background-color: #ffc107;
+  color: black;
+}
+
+#concluirJustificativaBtn {
+  background-color: #28a745;
+  color: white;
+}
+
+/* Pop-up de Nome Obrigatório */
+#popupNome .popup-content button {
+  background-color: #003366;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 10px 20px;
+  cursor: pointer;
+}
+
+/* Histórico de Atendimentos */
+#historicoContainer {
+  margin-top: 40px;
+  background: #ffffff;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 0 8px rgba(0,0,0,0.05);
+  border-left: 4px solid #ff6b00;
+}
+
+.historico-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+#toggleHistorico {
+  background-color: #ff6b00;
+  color: white;
+  border: none;
+  font-size: 20px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+#toggleHistorico:hover {
+  background-color: #e55d00;
+}
+
+#listaHistorico {
+  list-style: none;
+  padding-left: 0;
+}
+
+#listaHistorico.hidden {
+  display: none;
+}
+
+#listaHistorico li {
+  padding: 8px 0;
+  border-bottom: 1px solid #eee;
+  font-size: 14px;
+  color: #333;
+}
+
+/* Painel de Estatísticas do Operador */
+#painelOperador {
+  margin-top: 30px;
+  background: #fefefe;
+  border-left: 4px solid #003366;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 0 8px rgba(0, 0, 0, 0.05);
+}
+
+#painelOperador h2 {
+  color: #003366;
+  margin-bottom: 10px;
+  font-size: 18px;
+}
+
+#painelOperador p {
+  font-size: 15px;
+  margin: 8px 0;
+  color: #333;
+}
+
+/* Botão flutuante para abrir painel lateral */
+#abrirPainelBtn {
+  position: fixed;
+  top: 50%;
+  right: 0;
+  transform: translateY(-50%);
+  background-color: #003366;
+  color: white;
+  font-size: 20px;
+  padding: 12px 16px;
+  border: none;
+  border-radius: 6px 0 0 6px;
+  cursor: pointer;
+  z-index: 999;
+}
+
+/* Painel lateral retrátil */
+#painelOperadorLateral {
+  position: fixed;
+  top: 0;
+  right: -260px;
+  width: 260px;
+  height: 100%;
+  background-color: #fff;
+  border-left: 4px solid #003366;
+  box-shadow: -2px 0 8px rgba(0,0,0,0.1);
+  transition: right 0.3s ease;
+  z-index: 998;
+  padding: 20px;
+}
+
+#painelOperadorLateral.painel-aberto {
+  right: 0;
+}
+
+#painelOperadorLateral h2 {
+  color: #003366;
+  margin-bottom: 10px;
+  font-size: 18px;
+}
+
+#painelOperadorLateral p {
+  font-size: 15px;
+  margin: 8px 0;
+  color: #333;
+}
+
+/* ✅ Estilo do botão Limpar Histórico Local */
+#limparHistoricoOperador {
+  margin-top: 15px;
+  background-color: #dc3545;
+  color: white;
+  border: none;
+  padding: 10px;
+  border-radius: 6px;
+  width: 100%;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+#limparHistoricoOperador:hover {
+  background-color: #bb2d3b;
+}
+
+/* ✅ Estilo do pop-up de edição de justificativa pendente */
+#popupEdicaoJustificativa .popup-content button {
+  background-color: #003366;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 10px 20px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+#salvarEdicaoBtn {
+  background-color: #28a745;
+}
+
+#salvarEdicaoBtn:hover {
+  background-color: #218838;
+}
+
+#cancelarEdicaoBtn {
+  background-color: #dc3545;
+}
+
+#cancelarEdicaoBtn:hover {
+  background-color: #bb2d3b;
+}
+
+/* ✅ Estilo do modo escuro */
+body.dark-mode {
+  background-color: #1a1a1a;
+  color: #f0f0f0;
+}
+
+body.dark-mode .container,
+body.dark-mode .timer-box,
+body.dark-mode #painelOperadorLateral,
+body.dark-mode #historicoContainer {
+  background-color: #2b2b2b;
+  color: #f0f0f0;
+  border-color: #ff6b00;
+}
+
+body.dark-mode .tempo {
+  color: #ff6b00;
+}
+
+body.dark-mode h1,
+body.dark-mode h2,
+body.dark-mode h3,
+body.dark-mode strong,
+body.dark-mode label {
+  color: #f0f0f0;
+}
+
+body.dark-mode p,
+body.dark-mode span,
+body.dark-mode li,
+body.dark-mode #listaHistorico li,
+body.dark-mode #painelOperador p,
+body.dark-mode #painelOperadorLateral p {
+  color: #f0f0f0;
+}
+
+body.dark-mode button {
+  background-color: #444;
+  color: #fff;
+}
+
+body.dark-mode button:hover {
+  background-color: #666;
+}
+
+body.dark-mode input[type="text"],
+body.dark-mode textarea {
+  background-color: #333;
+  color: #f0f0f0;
+  border: 1px solid #666;
+}
+
+body.dark-mode #toggleHistorico {
+  background-color: #444;
+}
+
+body.dark-mode #toggleHistorico:hover {
+  background-color: #666;
+}
+
+body.dark-mode #limparHistoricoOperador {
+  background-color: #8b2c2c;
+}
+
+body.dark-mode #limparHistoricoOperador:hover {
+  background-color: #a73c3c;
+}
+
+body.dark-mode .popup-content {
+  background-color: #2c2c2c;
+  color: #f0f0f0;
+  border-top: 6px solid #ff6b00;
+}
+
+body.dark-mode .popup-content textarea {
+  background-color: #333;
+  color: #f0f0f0;
+  border: 1px solid #666;
+}
+
+body.dark-mode #abrirPainelBtn {
+  background-color: #444;
+}
+
+/* ✅ Botão de alternar modo escuro fixo no canto superior esquerdo */
+#toggleDarkMode {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  background-color: #003366;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 10px 16px;
+  font-size: 15px;
+  cursor: pointer;
+  z-index: 1001;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  transition: background-color 0.3s ease;
+}
+
+#toggleDarkMode:hover {
+  background-color: #002244;
+}
+
+/* ✅ Efeito de piscar no tempo crítico */
+.piscando {
+  animation: piscar 0.6s infinite;
+}
+
+@keyframes piscar {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}

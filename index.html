@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Timer - Equipe Voz</title>
+    <link rel="stylesheet" href="operador.css" />
+</head>
+<body>
+  <div class="container">
+    <h1> Temporizador - Equipe Voz</h1>
+
+    <div class="input-section">
+      <label for="operadorNome">Nome do Operador:</label>
+      <input type="text" id="operadorNome" placeholder="Digite seu nome" />
+    </div>
+
+    <div class="timers">
+      <div class="timer-box">
+        <h2>⏱️ Temporizador</h2>
+        <div id="temporizador" class="tempo">06:00</div>
+        <button id="iniciarTemporizador">Iniciar Temporizador</button>
+        <button id="concluirAtendimento">Concluir Atendimento</button>
+      </div>
+
+      <div class="timer-box">
+        <h2>🕒 Tempo excedido</h2>
+        <div id="cronometro" class="tempo">00:00</div>
+        <button id="iniciarCronometro">Iniciar Cronômetro</button>
+        <button id="pararCronometro">Parar Cronômetro</button>
+      </div>
+    </div>
+
+    <!-- Histórico de atendimentos -->
+    <div id="historicoContainer">
+      <div class="historico-header">
+        <h2>📋 Histórico de Atendimentos</h2>
+        <button id="toggleHistorico">+</button>
+      </div>
+      <ul id="listaHistorico" class="hidden"></ul>
+    </div>
+
+    <!-- ✅ Botão para alternar modo escuro -->
+    <button id="toggleDarkMode">🌓 Alternar Modo Escuro</button>
+  </div>
+
+  <!-- Botão flutuante para abrir painel -->
+  <button id="abrirPainelBtn">📊</button>
+
+  <!-- Painel lateral retrátil de estatísticas -->
+  <div id="painelOperadorLateral" class="painel-fechado">
+    <div class="painelInterno">
+      <h2>📊 Estatísticas do Operador</h2>
+      <p><strong>Operador:</strong> <span id="nomePainel">–</span></p>
+      <p><strong>Total de Atendimentos:</strong> <span id="totalAtendimentos">0</span></p>
+      <p><strong>Tempo Médio:</strong> <span id="tempoMedio">00:00</span></p>
+      <p><strong>Justificativas:</strong> <span id="totalJustificativas">0</span></p>
+      <p><strong>Pendentes:</strong> <span id="justificativasPendentes">0</span></p>
+
+      <!-- Botão de limpar histórico local -->
+      <button id="limparHistoricoOperador">🗑️ Limpar Histórico Local</button>
+    </div>
+  </div>
+
+  <!-- Pop-up de Justificativa -->
+  <div id="popupJustificativa" class="popup hidden">
+    <div class="popup-content">
+      <h3>⏰ Tempo excedido</h3>
+      <p>Por favor, justifique o motivo de ainda estar em linha:</p>
+      <textarea id="justificativaTexto" rows="4" placeholder="Digite sua justificativa..."></textarea>
+      <div class="popup-buttons">
+        <button id="ignorarBtn">Ignorar</button>
+        <button id="justificarDepoisBtn">Justificar Depois</button>
+        <button id="concluirJustificativaBtn">Concluir</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pop-up de Nome Obrigatório -->
+  <div id="popupNome" class="popup hidden">
+    <div class="popup-content">
+      <h3>⚠️ Nome não preenchido</h3>
+      <p>Por favor, digite seu nome antes de iniciar.</p>
+      <button id="fecharPopupNome">OK</button>
+    </div>
+  </div>
+
+  <!-- ✅ Pop-up de edição de justificativa pendente -->
+  <div id="popupEdicaoJustificativa" class="popup hidden">
+    <div class="popup-content">
+      <h3>✏️ Editar Justificativa</h3>
+      <p>Preencha a justificativa para o atendimento:</p>
+      <textarea id="novaJustificativaTexto" rows="4" placeholder="Digite a justificativa..."></textarea>
+      <div class="popup-buttons">
+        <button id="cancelarEdicaoBtn">Cancelar</button>
+        <button id="salvarEdicaoBtn">Salvar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Som de alerta -->
+  <audio id="alertaSom" src="assets/alert.mp3" preload="auto"></audio>
+
+  <script src="operador.js"></script>
+</body>
+</html>
+
+
